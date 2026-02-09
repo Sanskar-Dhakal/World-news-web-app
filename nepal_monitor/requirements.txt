@@ -1,0 +1,10 @@
+flask
+requests
+folium
+feedparser
+beautifulsoup4
+html5lib
+lxml
+geopy
+gunicorn
+pycountry

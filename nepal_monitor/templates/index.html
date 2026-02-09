@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Monitor | World News & Disaster Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <h1>Global Monitor</h1>
+                <div class="subtitle">Real-Time World Policies, News & Disaster Tracking</div>
+            </div>
+            <div class="search-bar">
+                <form action="/" method="get" style="display: flex; gap: 0.5rem;">
+                    <input type="text" name="country" placeholder="Search Country (e.g., Nepal)..."
+                        value="{{ country_query if country_query else '' }}"
+                        style="padding: 0.5rem; border-radius: 8px; border: 1px solid var(--glass-border); background: rgba(255,255,255,0.1); color: white; outline: none;">
+                    <button type="submit"
+                        style="padding: 0.5rem 1rem; border-radius: 8px; border: none; background: var(--accent-blue); color: white; cursor: pointer;">Search</button>
+                    {% if country_query %}
+                    <a href="/"
+                        style="padding: 0.5rem; color: var(--text-secondary); text-decoration: none; display: flex; align-items: center;">✕</a>
+                    {% endif %}
+                </form>
+            </div>
+            <div class="status">
+                <span style="color: var(--accent-green); font-size: 0.8rem;">● Live Updates</span>
+            </div>
+        </header>
+
+        <div class="dashboard-grid">
+            <!-- Main Content: Map and Events -->
+            <div class="main-content">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">🗺️ Global Disaster Map</h2>
+                    </div>
+                    <div class="map-container">
+                        {{ map_html|safe }}
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">⚠️ Recent Natural Disasters</h2>
+                    </div>
+                    <div class="event-list">
+                        {% if events %}
+                        {% for event in events %}
+                        <div class="event-card {{ event['type'].lower() }}">
+                            <div class="event-type">{{ event['type'] }}</div>
+                            <div class="event-location">{{ event['place'] }}</div>
+                            <div class="event-time">{{ event['time'] }}</div>
+                            {% if event.get('magnitude') %}
+                            <div class="event-meta"
+                                style="margin-top:0.5rem; font-size:0.8rem; color:var(--accent-red);">Magnitude: {{
+                                event['magnitude'] }}</div>
+                            {% endif %}
+                        </div>
+                        {% endfor %}
+                        {% else %}
+                        <p style="text-align: center; color: var(--text-secondary);">No recent disaster events reported.
+                        </p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar: News and Politics -->
+            <div class="sidebar">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title" style="color: var(--accent-purple);">🏛️ {{ country_query + ' Policies'
+                            if country_query else 'Global Policies' }}</h2>
+                    </div>
+                    <ul class="news-list">
+                        {% if politics %}
+                        {% for article in politics %}
+                        <li class="news-item">
+                            <a href="{{ article['link'] }}" target="_blank" class="news-title">{{ article['title']
+                                }}</a>
+                            <div class="news-meta">
+                                <span class="source-tag">{{ article['source'] }}</span>
+                                <span>{{ article['published'] }}</span>
+                            </div>
+                        </li>
+                        {% endfor %}
+                        {% else %}
+                        <li class="news-item">No political updates available.</li>
+                        {% endif %}
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title" style="color: var(--accent-green);">📈 {{ country_query + ' Market &
+                            IPOs' if country_query else 'Global Market & IPOs' }}</h2>
+                    </div>
+                    <ul class="news-list">
+                        {% if market %}
+                        {% for article in market %}
+                        <li class="news-item">
+                            <a href="{{ article['link'] }}" target="_blank" class="news-title">{{ article['title']
+                                }}</a>
+                            <div class="news-meta">
+                                <span class="source-tag">{{ article['source'] }}</span>
+                                <span>{{ article['published'] }}</span>
+                            </div>
+                        </li>
+                        {% endfor %}
+                        {% else %}
+                        <li class="news-item">No market updates available.</li>
+                        {% endif %}
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title" style="color: var(--accent-blue);">📰 {{ country_query + ' News' if
+                            country_query else 'World News' }}</h2>
+                    </div>
+                    <ul class="news-list">
+                        {% if news %}
+                        {% for article in news %}
+                        <li class="news-item">
+                            <a href="{{ article['link'] }}" target="_blank" class="news-title">{{ article['title']
+                                }}</a>
+                            <div class="news-meta">
+                                <span class="source-tag">{{ article['source'] }}</span>
+                                <span>{{ article['published'] }}</span>
+                            </div>
+                        </li>
+                        {% endfor %}
+                        {% else %}
+                        <li class="news-item">No news available.</li>
+                        {% endif %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

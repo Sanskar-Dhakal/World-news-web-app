@@ -1,0 +1,14 @@
+# Security and Privacy
+
+__pycache__/
+*.pyc
+*.pyo
+*.log
+.env
+.venv
+venv/
+ENV/
+*.db
+*.sqlite
+.DS_Store
+nepal_disasters_map.html
